@@ -6,6 +6,7 @@
 - Validazione unica del ticket all'ingresso: qualsiasi client (frontend, app, bot) riceve sempre una
   risposta con "outcome", anche per un input non valido, e mai un errore tecnico.
 """
+
 import os
 from typing import Literal, Optional
 
