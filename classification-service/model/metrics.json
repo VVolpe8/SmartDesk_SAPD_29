@@ -1,0 +1,149 @@
+{
+  "n_samples": 1542,
+  "classes": [
+    "Altro",
+    "Ammissioni e immatricolazioni",
+    "Didattica, esami e piani di studio",
+    "Laurea e prova finale",
+    "Tasse e contributi"
+  ],
+  "selected": {
+    "model": "Logistic Regression",
+    "hyperparams": {
+      "C": 10.0
+    },
+    "word_ngram_range": [
+      1,
+      1
+    ],
+    "char_ngrams": true,
+    "selection": "logistic_regression"
+  },
+  "cv": {
+    "scheme": "RepeatedStratifiedKFold(5 x 3) sul training set",
+    "f1_macro_mean": 0.976829963772865,
+    "f1_macro_std": 0.00781917696307411,
+    "log_loss": 0.14732941856570658
+  },
+  "model_comparison": [
+    {
+      "model": "Linear SVM (calibrata)",
+      "hyperparams": {
+        "C": 5.0
+      },
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngrams": true,
+      "f1_macro_mean": 0.978415529383369,
+      "f1_macro_std": 0.006524484170027077,
+      "log_loss": 0.11020246086624405
+    },
+    {
+      "model": "Logistic Regression",
+      "hyperparams": {
+        "C": 10.0
+      },
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngrams": true,
+      "f1_macro_mean": 0.976829963772865,
+      "f1_macro_std": 0.00781917696307411,
+      "log_loss": 0.14732941856570658
+    },
+    {
+      "model": "Linear SVM (calibrata)",
+      "hyperparams": {
+        "C": 1.0
+      },
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngrams": false,
+      "f1_macro_mean": 0.9730296278960043,
+      "f1_macro_std": 0.006404576455719245,
+      "log_loss": 0.13604790971531766
+    },
+    {
+      "model": "Logistic Regression",
+      "hyperparams": {
+        "C": 5.0
+      },
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngrams": false,
+      "f1_macro_mean": 0.970071360078786,
+      "f1_macro_std": 0.007645497435260919,
+      "log_loss": 0.2692705890724814
+    },
+    {
+      "model": "Naive Bayes (multinomiale)",
+      "hyperparams": {
+        "alpha": 0.05
+      },
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngrams": true,
+      "f1_macro_mean": 0.9604556878134893,
+      "f1_macro_std": 0.012459614381815125,
+      "log_loss": 0.13644726702186286
+    },
+    {
+      "model": "Naive Bayes (multinomiale)",
+      "hyperparams": {
+        "alpha": 0.05
+      },
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngrams": false,
+      "f1_macro_mean": 0.9439674493225589,
+      "f1_macro_std": 0.013057884871823782,
+      "log_loss": 0.19484791982952404
+    }
+  ],
+  "test_accuracy": 0.9967637540453075,
+  "test_f1_macro": 0.9967723042884102,
+  "thresholds_source": "predizioni out-of-fold (5-fold CV) sull'intero dataset",
+  "thresholds": [
+    {
+      "threshold": 0.3,
+      "fallback_rate": 0.0,
+      "accepted_accuracy": 0.9896238651102465
+    },
+    {
+      "threshold": 0.4,
+      "fallback_rate": 0.003242542153047978,
+      "accepted_accuracy": 0.9915419648666233
+    },
+    {
+      "threshold": 0.5,
+      "fallback_rate": 0.0149156939040207,
+      "accepted_accuracy": 0.9940750493745886
+    },
+    {
+      "threshold": 0.6,
+      "fallback_rate": 0.03242542153047989,
+      "accepted_accuracy": 0.9953083109919572
+    },
+    {
+      "threshold": 0.7,
+      "fallback_rate": 0.059014267185473424,
+      "accepted_accuracy": 0.9986216402481047
+    },
+    {
+      "threshold": 0.8,
+      "fallback_rate": 0.11154345006485089,
+      "accepted_accuracy": 0.9992700729927008
+    }
+  ]
+}
