@@ -1,0 +1,62 @@
+name: smartdesk
+
+# Solo il frontend espone una porta verso l'esterno: i microservizi sono
+# raggiungibili esclusivamente sulla rete interna "smartdesk-net".
+
+x-healthcheck: &healthcheck
+  test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+  interval: 10s
+  timeout: 3s
+  retries: 3
+  start_period: 15s
+
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "8501:8501"
+    environment:
+      TICKET_SERVICE_URL: http://ticket-service:8000
+    depends_on:
+      - ticket-service
+    networks: [smartdesk-net]
+
+  ticket-service:
+    build: ./ticket-service
+    environment:
+      CLASSIFICATION_URL: http://classification-service:8000
+      ANSWER_URL: http://answer-service:8000
+      CLASSIFICATION_TIMEOUT: ${CLASSIFICATION_TIMEOUT:-5}
+      ANSWER_TIMEOUT: ${ANSWER_TIMEOUT:-30}
+    healthcheck: *healthcheck
+    networks: [smartdesk-net]
+
+  classification-service:
+    build: ./classification-service
+    environment:
+      MODEL_PATH: model/model.joblib
+      CONFIDENCE_THRESHOLD: ${CONFIDENCE_THRESHOLD:-0.7}
+    volumes:
+      - ./classification-service/data:/app/data      # dataset CSV per il training
+      - ./classification-service/model:/app/model    # modello addestrato (model.joblib)
+    healthcheck: *healthcheck
+    networks: [smartdesk-net]
+
+  answer-service:
+    build: ./answer-service
+    environment:
+      # La API key viene passata SOLO al container che ne ha bisogno.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_TIMEOUT: ${GEMINI_TIMEOUT:-25}
+      GEMINI_MOCK: ${GEMINI_MOCK:-false}
+      STORES_FILE: config/stores.json
+      DOCS_DIR: docs
+    volumes:
+      - ./answer-service/config:/app/config          # mappa categoria -> File Search store
+      - ./docs:/app/docs:ro                           # PDF ufficiali (usati solo da setup_stores)
+    healthcheck: *healthcheck
+    networks: [smartdesk-net]
+
+networks:
+  smartdesk-net:
