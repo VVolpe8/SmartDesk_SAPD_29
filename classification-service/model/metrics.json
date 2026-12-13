@@ -1,5 +1,5 @@
 {
-  "n_samples": 1542,
+  "n_samples": 1716,
   "classes": [
     "Altro",
     "Ammissioni e immatricolazioni",
@@ -10,77 +10,77 @@
   "selected": {
     "model": "Logistic Regression",
     "hyperparams": {
-      "C": 10.0
+      "C": 20.0
     },
     "word_ngram_range": [
       1,
-      1
+      2
     ],
     "char_ngrams": true,
     "selection": "logistic_regression"
   },
   "cv": {
     "scheme": "RepeatedStratifiedKFold(5 x 3) sul training set",
-    "f1_macro_mean": 0.976829963772865,
-    "f1_macro_std": 0.00781917696307411,
-    "log_loss": 0.14732941856570658
+    "f1_macro_mean": 0.9512459226428992,
+    "f1_macro_std": 0.007646658375268061,
+    "log_loss": 0.21004083939275814
   },
   "model_comparison": [
     {
       "model": "Linear SVM (calibrata)",
       "hyperparams": {
-        "C": 5.0
+        "C": 0.5
       },
       "word_ngram_range": [
         1,
         2
       ],
       "char_ngrams": true,
-      "f1_macro_mean": 0.978415529383369,
-      "f1_macro_std": 0.006524484170027077,
-      "log_loss": 0.11020246086624405
+      "f1_macro_mean": 0.9558267702906658,
+      "f1_macro_std": 0.008491125403435336,
+      "log_loss": 0.18895809838614028
     },
     {
       "model": "Logistic Regression",
       "hyperparams": {
-        "C": 10.0
+        "C": 20.0
       },
       "word_ngram_range": [
         1,
-        1
+        2
       ],
       "char_ngrams": true,
-      "f1_macro_mean": 0.976829963772865,
-      "f1_macro_std": 0.00781917696307411,
-      "log_loss": 0.14732941856570658
+      "f1_macro_mean": 0.9512459226428992,
+      "f1_macro_std": 0.007646658375268061,
+      "log_loss": 0.21004083939275814
     },
     {
       "model": "Linear SVM (calibrata)",
       "hyperparams": {
-        "C": 1.0
+        "C": 0.5
       },
       "word_ngram_range": [
         1,
         1
       ],
       "char_ngrams": false,
-      "f1_macro_mean": 0.9730296278960043,
-      "f1_macro_std": 0.006404576455719245,
-      "log_loss": 0.13604790971531766
+      "f1_macro_mean": 0.9394263800494876,
+      "f1_macro_std": 0.008322095801234714,
+      "log_loss": 0.23509244748133623
     },
     {
       "model": "Logistic Regression",
       "hyperparams": {
-        "C": 5.0
+        "C": 20.0
       },
       "word_ngram_range": [
         1,
         1
       ],
       "char_ngrams": false,
-      "f1_macro_mean": 0.970071360078786,
-      "f1_macro_std": 0.007645497435260919,
-      "log_loss": 0.2692705890724814
+      "f1_macro_mean": 0.9383018822208625,
+      "f1_macro_std": 0.00886300918549562,
+      "log_loss": 0.26159432835208424
     },
     {
       "model": "Naive Bayes (multinomiale)",
@@ -92,58 +92,58 @@
         2
       ],
       "char_ngrams": true,
-      "f1_macro_mean": 0.9604556878134893,
-      "f1_macro_std": 0.012459614381815125,
-      "log_loss": 0.13644726702186286
+      "f1_macro_mean": 0.929491519132576,
+      "f1_macro_std": 0.009840541897797005,
+      "log_loss": 0.2526343935028946
     },
     {
       "model": "Naive Bayes (multinomiale)",
       "hyperparams": {
-        "alpha": 0.05
+        "alpha": 1.0
       },
       "word_ngram_range": [
         1,
         1
       ],
       "char_ngrams": false,
-      "f1_macro_mean": 0.9439674493225589,
-      "f1_macro_std": 0.013057884871823782,
-      "log_loss": 0.19484791982952404
+      "f1_macro_mean": 0.9084998935411153,
+      "f1_macro_std": 0.014836532473749458,
+      "log_loss": 0.7275021761080036
     }
   ],
-  "test_accuracy": 0.9967637540453075,
-  "test_f1_macro": 0.9967723042884102,
+  "test_accuracy": 0.9534883720930233,
+  "test_f1_macro": 0.9531453569897307,
   "thresholds_source": "predizioni out-of-fold (5-fold CV) sull'intero dataset",
   "thresholds": [
     {
       "threshold": 0.3,
-      "fallback_rate": 0.0,
-      "accepted_accuracy": 0.9896238651102465
+      "fallback_rate": 0.0005827505827505908,
+      "accepted_accuracy": 0.9574344023323615
     },
     {
       "threshold": 0.4,
-      "fallback_rate": 0.003242542153047978,
-      "accepted_accuracy": 0.9915419648666233
+      "fallback_rate": 0.011072261072261114,
+      "accepted_accuracy": 0.9646434885091337
     },
     {
       "threshold": 0.5,
-      "fallback_rate": 0.0149156939040207,
-      "accepted_accuracy": 0.9940750493745886
+      "fallback_rate": 0.037296037296037254,
+      "accepted_accuracy": 0.9745762711864406
     },
     {
       "threshold": 0.6,
-      "fallback_rate": 0.03242542153047989,
-      "accepted_accuracy": 0.9953083109919572
+      "fallback_rate": 0.06818181818181823,
+      "accepted_accuracy": 0.9856160100062539
     },
     {
       "threshold": 0.7,
-      "fallback_rate": 0.059014267185473424,
-      "accepted_accuracy": 0.9986216402481047
+      "fallback_rate": 0.1165501165501166,
+      "accepted_accuracy": 0.9887862796833773
     },
     {
       "threshold": 0.8,
-      "fallback_rate": 0.11154345006485089,
-      "accepted_accuracy": 0.9992700729927008
+      "fallback_rate": 0.19871794871794868,
+      "accepted_accuracy": 0.992
     }
   ]
 }
