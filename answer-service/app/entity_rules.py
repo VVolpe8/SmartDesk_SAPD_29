@@ -22,7 +22,7 @@ SUBJECTS = [
     "energetica", "aerospaziali", "medicali", "navali", "telecomunicazioni", "materiali", "ingegneria",
     "architettura", "design", "tecnologie", "internet", "razionale", "applicata", "impianti", "macchine",
     "strutture", "topografia", "urbanistica", "robotica", "comunicazioni", "creatività", "digitale",
-    "calcolo", "numerico",
+    "calcolo", "numerico", "electronics", "engineering",
 ]
 CONNECTORS = ["di", "dei", "delle", "della", "del", "e", "per"]
 
